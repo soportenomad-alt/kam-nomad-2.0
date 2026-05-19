@@ -72,7 +72,19 @@ function closeDirectory(){directory.classList.remove('open');directory.setAttrib
 toggle.addEventListener('click',()=> directory.classList.contains('open') ? closeDirectory() : openDirectory());
 document.addEventListener('click',(e)=>{if(!e.target.closest('.kam-selector')) closeDirectory();});
 function selectKam(i){const k=kams[i];document.querySelectorAll('.kam-option').forEach((el,idx)=>el.classList.toggle('active',idx===i));document.getElementById('selectedLabel').textContent=k.name;document.getElementById('nameTitle').textContent=k.name;document.getElementById('cardName').textContent=k.name;document.getElementById('fallbackName').textContent=k.name;document.getElementById('bioText').textContent=k.bio;document.getElementById('phoneLink').textContent='📞 '+fmt(k.phone);document.getElementById('phoneLink').href='tel:+52'+k.phone;document.getElementById('waLink').href='https://wa.me/52'+k.phone;const video=document.getElementById('profileVideo');const fallback=document.getElementById('videoFallback');fallback.style.display='none';video.pause();video.removeAttribute('src');video.src=k.video;video.load();video.onloadeddata=()=>{fallback.style.display='none';video.play().catch(()=>{});};video.oncanplay=()=>{fallback.style.display='none';video.play().catch(()=>{});};video.onerror=()=>{fallback.style.display='grid';};}
-selectKam(0);
+
+// Leer el parámetro 'kam' de la URL
+const urlParams = new URLSearchParams(window.location.search);
+const kamParam = urlParams.get('kam');
+let initialKamIndex = 0;
+
+if (kamParam) {
+  // Buscar un KAM cuyo nombre contenga el parámetro (ej: ?kam=alain o ?kam=dayana)
+  const index = kams.findIndex(k => k.name.toLowerCase().includes(kamParam.toLowerCase()));
+  if (index !== -1) initialKamIndex = index;
+}
+
+selectKam(initialKamIndex);
 </script>
 </body>
 </html>
